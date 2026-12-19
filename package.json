@@ -1,0 +1,22 @@
+{
+  "name": "exchange",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:engine": "npm run dev -w apps/engine",
+    "dev:web": "npm run dev -w apps/web",
+    "bots": "npm run start -w apps/bots --",
+    "build": "npm run build -w apps/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w apps/engine",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.3"
+  }
+}
